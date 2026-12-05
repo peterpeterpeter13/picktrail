@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#164b40">
+  <title>PickTrail · Plant sightings</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">❧</span> PickTrail</div>
+    <a href="#search">Plant explorer</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Find wild plants<span>.</span></h1>
+      <p>Explore nearby plant observations and the soil beneath them.</p>
+    </section>
+
+    <form id="search">
+      <label>
+        Plant
+        <input id="plant" required value="Pawpaw" list="plants" autocomplete="off">
+      </label>
+      <datalist id="plants">
+        <option value="Pawpaw">Asimina triloba</option>
+        <option value="American persimmon">Diospyros virginiana</option>
+        <option value="American plum">Prunus americana</option>
+        <option value="Maypop">Passiflora incarnata</option>
+      </datalist>
+
+      <label>
+        Town or ZIP
+        <input id="town" list="towns" required value="Belmont, North Carolina" autocomplete="off">
+      </label>
+      <datalist id="towns">
+        <option>Belmont, North Carolina</option>
+        <option>Boone, North Carolina</option>
+        <option>Clemson, South Carolina</option>
+      </datalist>
+
+      <label>
+        Radius
+        <select id="radius">
+          <option value="5">5 miles</option>
+          <option selected value="10">10 miles</option>
+          <option value="25">25 miles</option>
+          <option value="50">50 miles</option>
+          <option value="100">100 miles</option>
+        </select>
+      </label>
+      <button class="primary">Find sightings</button>
+    </form>
+
+    <div class="location">
+      <button id="locate">◎ Use my location</button>
+      <span id="geoStatus" role="status"></span>
+    </div>
+
+    <div class="workspace">
+      <section class="results">
+        <h2>Sightings</h2>
+        <p id="status" role="status">Choose a plant and location to see observations.</p>
+        <div id="actions"></div>
+        <ol id="rows"></ol>
+      </section>
+
+      <section class="chart" aria-label="Observation map">
+        <div id="map"></div>
+        <p id="mapStatus" role="status"></p>
+      </section>
+    </div>
+
+    <dialog id="detail">
+      <form method="dialog">
+        <button aria-label="Close sighting">Close ×</button>
+      </form>
+      <h2 id="name"></h2>
+      <i id="latin"></i>
+      <p id="meta"></p>
+      <a id="source" target="_blank" rel="noopener">Open observation on iNaturalist ↗</a>
+      <hr>
+      <h3>Mapped soil</h3>
+      <p id="soil"></p>
+    </dialog>
+  </main>
+</body>
+</html>
